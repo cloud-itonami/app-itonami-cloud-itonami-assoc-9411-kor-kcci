@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-assoc-9411-kor-kcci
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.kcciindustryrulecatalog.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-assoc-9411-kor-kcci")
+  (:iri-base "https://itonami.cloud/ns/kcci-industry-rule-catalog#")
+
+  (class :kcci-industry-rule-catalog/KcciRegulatoryRule
+    (:extends [:kotoba/Resource])
+    (:implements [:kcci-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :kcci-industry-rule-catalog/ruleId)
+    (:required [:kcci-industry-rule-catalog/ruleId :kcci-industry-rule-catalog/ruleTitle :kcci-industry-rule-catalog/ruleCategory :kcci-industry-rule-catalog/effectiveDate :kcci-industry-rule-catalog/revisionCount :kcci-industry-rule-catalog/isEnforced :kcci-industry-rule-catalog/memberId :kcci-industry-rule-catalog/committeeId])
+    (:invariant "A rule must have at least one approving policy committee before its effectiveDate can be set.")
+    (:meaning "Governs the lifecycle of a regulatory rule from draft through committee review to published enforcement."))
+
+  (class :kcci-industry-rule-catalog/KcciMemberOrganization
+    (:extends [:kotoba/Resource])
+    (:implements [:kcci-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :kcci-industry-rule-catalog/memberId)
+    (:required [:kcci-industry-rule-catalog/memberId :kcci-industry-rule-catalog/organizationName :kcci-industry-rule-catalog/membershipTier :kcci-industry-rule-catalog/registrationDate :kcci-industry-rule-catalog/complianceScore :kcci-industry-rule-catalog/isActive :kcci-industry-rule-catalog/eventId])
+    (:invariant "A member organization with an active expulsion enforcement action must have isActive set to false.")
+    (:meaning "Tracks the membership status and compliance standing of each member organization."))
+
+  (class :kcci-industry-rule-catalog/KcciComplianceEvent
+    (:extends [:kotoba/Resource])
+    (:implements [:kcci-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :kcci-industry-rule-catalog/eventId)
+    (:required [:kcci-industry-rule-catalog/eventId :kcci-industry-rule-catalog/eventDescription :kcci-industry-rule-catalog/severityLevel :kcci-industry-rule-catalog/occurredAt :kcci-industry-rule-catalog/resolvedAt :kcci-industry-rule-catalog/isResolved :kcci-industry-rule-catalog/enforcementId])
+    (:invariant "An enforcement action cannot exist without at least one triggering compliance event linked via enforcementTriggeredEvent.")
+    (:meaning "Ensures that every enforcement action is traceable to a compliance event and recorded in the audit ledger."))
+
+  (class :kcci-industry-rule-catalog/KcciAuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:kcci-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :kcci-industry-rule-catalog/ledgerEntryId)
+    (:required [:kcci-industry-rule-catalog/ledgerEntryId :kcci-industry-rule-catalog/actorId :kcci-industry-rule-catalog/actionType :kcci-industry-rule-catalog/recordedAt :kcci-industry-rule-catalog/checksum :kcci-industry-rule-catalog/isImmutable])
+    (:invariant "Every audit ledger entry must have a non-empty checksum and isImmutable must be true once recorded.")
+    (:meaning "Guarantees the immutability and tamper-evidence of the audit ledger."))
+
+  (class :kcci-industry-rule-catalog/KcciPolicyCommittee
+    (:extends [:kotoba/Resource])
+    (:implements [:kcci-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :kcci-industry-rule-catalog/committeeId)
+    (:required [:kcci-industry-rule-catalog/committeeId :kcci-industry-rule-catalog/committeeName :kcci-industry-rule-catalog/memberCount :kcci-industry-rule-catalog/formedAt :kcci-industry-rule-catalog/isActive :kcci-industry-rule-catalog/reviewCycleDays])
+    (:invariant "A rule amendment cannot be published unless the overseeing committee has a memberCount greater than zero and isActive is true.")
+    (:meaning "Enforces that policy committees meet quorum requirements before approving rule amendments."))
+
+  (class :kcci-industry-rule-catalog/KcciEnforcementAction
+    (:extends [:kotoba/Resource])
+    (:implements [:kcci-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :kcci-industry-rule-catalog/enforcementId)
+    (:required [:kcci-industry-rule-catalog/enforcementId :kcci-industry-rule-catalog/enforcementType :kcci-industry-rule-catalog/issuedAt :kcci-industry-rule-catalog/penaltyAmount :kcci-industry-rule-catalog/isAppealable :kcci-industry-rule-catalog/appealDeadline :kcci-industry-rule-catalog/ledgerEntryId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A formal enforcement measure taken by KCCI against a member organization for non-compliance with a regulatory rule."))
+
+  (relation :kcci-industry-rule-catalog/memberSubjectToRule
+    (:from :kcci-industry-rule-catalog/KcciMemberOrganization)
+    (:to :kcci-industry-rule-catalog/KcciRegulatoryRule)
+    (:foreign-key :kcci-industry-rule-catalog/memberId))
+
+  (relation :kcci-industry-rule-catalog/complianceEventForMember
+    (:from :kcci-industry-rule-catalog/KcciComplianceEvent)
+    (:to :kcci-industry-rule-catalog/KcciMemberOrganization)
+    (:foreign-key :kcci-industry-rule-catalog/eventId))
+
+  (relation :kcci-industry-rule-catalog/enforcementTriggeredEvent
+    (:from :kcci-industry-rule-catalog/KcciEnforcementAction)
+    (:to :kcci-industry-rule-catalog/KcciComplianceEvent)
+    (:foreign-key :kcci-industry-rule-catalog/enforcementId))
+
+  (relation :kcci-industry-rule-catalog/committeeOverseesRule
+    (:from :kcci-industry-rule-catalog/KcciPolicyCommittee)
+    (:to :kcci-industry-rule-catalog/KcciRegulatoryRule)
+    (:foreign-key :kcci-industry-rule-catalog/committeeId))
+
+  (relation :kcci-industry-rule-catalog/auditLedgerRecordsAction
+    (:from :kcci-industry-rule-catalog/KcciAuditLedgerEntry)
+    (:to :kcci-industry-rule-catalog/KcciEnforcementAction)
+    (:foreign-key :kcci-industry-rule-catalog/ledgerEntryId))
+
+  (action :kcci-industry-rule-catalog/register-new-member-organization
+    (:target :kcci-industry-rule-catalog/KcciMemberOrganization)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new business or professional organization as a KCCI member and initiates the compliance baseline assessment."))
+
+  (action :kcci-industry-rule-catalog/publish-regulatory-rule-amendment
+    (:target :kcci-industry-rule-catalog/KcciRegulatoryRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes a new revision of an existing regulatory rule and increments the revision count."))
+
+  (action :kcci-industry-rule-catalog/log-compliance-violation-event
+    (:target :kcci-industry-rule-catalog/KcciComplianceEvent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a compliance violation or warning event against a member organization with severity classification."))
+
+  (action :kcci-industry-rule-catalog/issue-enforcement-action
+    (:target :kcci-industry-rule-catalog/KcciEnforcementAction)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues a formal enforcement measure against a member organization linked to a triggering compliance event."))
+
+  (action :kcci-industry-rule-catalog/append-audit-ledger-entry
+    (:target :kcci-industry-rule-catalog/KcciAuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable, checksummed entry to the audit ledger recording a governance action or rule change."))
+
+  (action :kcci-industry-rule-catalog/resolve-compliance-event
+    (:target :kcci-industry-rule-catalog/KcciComplianceEvent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a compliance event as resolved and records the resolution timestamp."))
+
+)
