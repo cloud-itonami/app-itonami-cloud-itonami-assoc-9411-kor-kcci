@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { KcciRegulatoryRule } from './KcciRegulatoryRule.js';
-import type { KcciComplianceEvent } from './KcciComplianceEvent.js';
+import type { Assoc9411KorKcciConceptNode } from './Assoc9411KorKcciConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace KcciMemberOrganization {
+export namespace Assoc9411KorKcciCrosswalkEdge {
   export type PropertyKeys =
-    | 'complianceScore'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'eventId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'memberId'
-    | 'membershipTier'
-    | 'organizationName'
-    | 'registrationDate'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly applicableRules: KcciRegulatoryRule.ObjectSet;
-    readonly eventSubject: $SingleLinkAccessor<KcciComplianceEvent>;
+    readonly sourceConcept: $SingleLinkAccessor<Assoc9411KorKcciConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ComplianceScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly complianceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,15 +58,15 @@ export namespace KcciMemberOrganization {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EventId'
+     *   display name: 'EgressPermitted'
      */
-    readonly eventId: $PropType['string'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -77,33 +82,33 @@ export namespace KcciMemberOrganization {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MappingRelation'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MemberId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly memberId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MembershipTier'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly membershipTier: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrganizationName'
+     *   display name: 'TargetConceptCode'
      */
-    readonly organizationName: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationDate'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly registrationDate: $PropType['timestamp'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,38 @@ export namespace KcciMemberOrganization {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<KcciMemberOrganization, KcciMemberOrganization.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<
+    Assoc9411KorKcciCrosswalkEdge,
+    Assoc9411KorKcciCrosswalkEdge.ObjectSet
+  > {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof KcciMemberOrganization.Props = keyof KcciMemberOrganization.Props,
-  > = $Osdk.Instance<KcciMemberOrganization, OPTIONS, K>;
+    K extends keyof Assoc9411KorKcciCrosswalkEdge.Props = keyof Assoc9411KorKcciCrosswalkEdge.Props,
+  > = $Osdk.Instance<Assoc9411KorKcciCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof KcciMemberOrganization.Props = keyof KcciMemberOrganization.Props,
+    K extends keyof Assoc9411KorKcciCrosswalkEdge.Props = keyof Assoc9411KorKcciCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface KcciMemberOrganization extends $ObjectTypeDefinition {
+export interface Assoc9411KorKcciCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'KcciMemberOrganization';
-  primaryKeyApiName: 'memberId';
+  apiName: 'Assoc9411KorKcciCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: KcciMemberOrganization.ObjectSet;
-    props: KcciMemberOrganization.Props;
-    linksType: KcciMemberOrganization.Links;
-    strictProps: KcciMemberOrganization.StrictProps;
-    requiredProps: 'memberId';
-    apiName: 'KcciMemberOrganization';
-    description: 'A business entity, employer, or professional membership organization registered as a member of KCCI.';
-    displayName: 'KCCI Member Organization';
+    objectSet: Assoc9411KorKcciCrosswalkEdge.ObjectSet;
+    props: Assoc9411KorKcciCrosswalkEdge.Props;
+    linksType: Assoc9411KorKcciCrosswalkEdge.Links;
+    strictProps: Assoc9411KorKcciCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Assoc9411KorKcciCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ASSOC-9411-KOR-KCCI concepts to external registries.';
+    displayName: 'ASSOC-9411-KOR-KCCI Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +163,30 @@ export interface KcciMemberOrganization extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      applicableRules: $ObjectMetadata.Link<KcciRegulatoryRule, true>;
-      eventSubject: $ObjectMetadata.Link<KcciComplianceEvent, false>;
+      sourceConcept: $ObjectMetadata.Link<Assoc9411KorKcciConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'memberId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ComplianceScore'
+       *   display name: 'CanonicalTargetId'
        */
-      complianceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,15 +196,15 @@ export interface KcciMemberOrganization extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EventId'
+       *   display name: 'EgressPermitted'
        */
-      eventId: $PropertyDef<'string', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +220,33 @@ export interface KcciMemberOrganization extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MappingRelation'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MemberId'
+       *   display name: 'OntologyVerificationState'
        */
-      memberId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MembershipTier'
+       *   display name: 'RepositoryAnchorId'
        */
-      membershipTier: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrganizationName'
+       *   display name: 'TargetConceptCode'
        */
-      organizationName: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationDate'
+       *   display name: 'TargetSchemeCode'
        */
-      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +260,23 @@ export interface KcciMemberOrganization extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.KcciMemberOrganization';
+    rid: 'ri.Assoc9411KorKcciCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'memberId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const KcciMemberOrganization = {
+export const Assoc9411KorKcciCrosswalkEdge = {
   type: 'object',
-  apiName: 'KcciMemberOrganization',
+  apiName: 'Assoc9411KorKcciCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'memberId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.KcciMemberOrganization',
+    rid: 'ri.Assoc9411KorKcciCrosswalkEdge',
   },
-} satisfies KcciMemberOrganization & { internalDoNotUseMetadata: { rid: string } } as KcciMemberOrganization;
+} satisfies Assoc9411KorKcciCrosswalkEdge & {
+  internalDoNotUseMetadata: { rid: string };
+} as Assoc9411KorKcciCrosswalkEdge;

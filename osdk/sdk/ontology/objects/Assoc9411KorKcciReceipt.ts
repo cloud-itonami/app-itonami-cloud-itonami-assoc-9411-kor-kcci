@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { KcciMemberOrganization } from './KcciMemberOrganization.js';
-import type { KcciPolicyCommittee } from './KcciPolicyCommittee.js';
+import type { Assoc9411KorKcciSchemeEntry } from './Assoc9411KorKcciSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,47 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace KcciRegulatoryRule {
+export namespace Assoc9411KorKcciReceipt {
   export type PropertyKeys =
-    | 'committeeId'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'effectiveDate'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEnforced'
-    | 'memberId'
-    | 'revisionCount'
-    | 'ruleCategory'
-    | 'ruleId'
-    | 'ruleTitle'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly overseeingCommittee: $SingleLinkAccessor<KcciPolicyCommittee>;
-    readonly subjectMembers: $SingleLinkAccessor<KcciMemberOrganization>;
+    readonly schemeEntry: $SingleLinkAccessor<Assoc9411KorKcciSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CommitteeId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly committeeId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EffectiveDate'
-     */
-    readonly effectiveDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -78,39 +70,39 @@ export namespace KcciRegulatoryRule {
     /**
      *   property status: active
      *
-     *   display name: 'IsEnforced'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isEnforced: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MemberId'
+     *   display name: 'ReceiptId'
      */
-    readonly memberId: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RevisionCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly revisionCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleCategory'
+     *   display name: 'RootCid'
      */
-    readonly ruleCategory: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly ruleId: $PropType['string'];
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleTitle'
+     *   display name: 'StorageBackend'
      */
-    readonly ruleTitle: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,38 +115,44 @@ export namespace KcciRegulatoryRule {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<KcciRegulatoryRule, KcciRegulatoryRule.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc9411KorKcciReceipt, Assoc9411KorKcciReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof KcciRegulatoryRule.Props = keyof KcciRegulatoryRule.Props,
-  > = $Osdk.Instance<KcciRegulatoryRule, OPTIONS, K>;
+    K extends keyof Assoc9411KorKcciReceipt.Props = keyof Assoc9411KorKcciReceipt.Props,
+  > = $Osdk.Instance<Assoc9411KorKcciReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof KcciRegulatoryRule.Props = keyof KcciRegulatoryRule.Props,
+    K extends keyof Assoc9411KorKcciReceipt.Props = keyof Assoc9411KorKcciReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface KcciRegulatoryRule extends $ObjectTypeDefinition {
+export interface Assoc9411KorKcciReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'KcciRegulatoryRule';
-  primaryKeyApiName: 'ruleId';
+  apiName: 'Assoc9411KorKcciReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: KcciRegulatoryRule.ObjectSet;
-    props: KcciRegulatoryRule.Props;
-    linksType: KcciRegulatoryRule.Links;
-    strictProps: KcciRegulatoryRule.StrictProps;
-    requiredProps: 'ruleId';
-    apiName: 'KcciRegulatoryRule';
-    description: 'A self-regulatory rule or code of conduct published by the Korea Chamber of Commerce and Industry governing member conduct.';
-    displayName: 'KCCI Regulatory Rule';
+    objectSet: Assoc9411KorKcciReceipt.ObjectSet;
+    props: Assoc9411KorKcciReceipt.Props;
+    linksType: Assoc9411KorKcciReceipt.Links;
+    strictProps: Assoc9411KorKcciReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Assoc9411KorKcciReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ASSOC-9411-KOR-KCCI.';
+    displayName: 'ASSOC-9411-KOR-KCCI Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,37 +160,30 @@ export interface KcciRegulatoryRule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      overseeingCommittee: $ObjectMetadata.Link<KcciPolicyCommittee, false>;
-      subjectMembers: $ObjectMetadata.Link<KcciMemberOrganization, false>;
+      schemeEntry: $ObjectMetadata.Link<Assoc9411KorKcciSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'ruleId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CommitteeId'
+       *   display name: 'CanonicalTargetId'
        */
-      committeeId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EffectiveDate'
-       */
-      effectiveDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,39 +205,39 @@ export interface KcciRegulatoryRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEnforced'
+       *   display name: 'OntologyVerificationState'
        */
-      isEnforced: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MemberId'
+       *   display name: 'ReceiptId'
        */
-      memberId: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RevisionCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      revisionCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleCategory'
+       *   display name: 'RootCid'
        */
-      ruleCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleId'
+       *   display name: 'SchemeEntryId'
        */
-      ruleId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleTitle'
+       *   display name: 'StorageBackend'
        */
-      ruleTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -259,22 +250,28 @@ export interface KcciRegulatoryRule extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.KcciRegulatoryRule';
+    rid: 'ri.Assoc9411KorKcciReceipt';
     status: 'ACTIVE';
-    titleProperty: 'ruleId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const KcciRegulatoryRule = {
+export const Assoc9411KorKcciReceipt = {
   type: 'object',
-  apiName: 'KcciRegulatoryRule',
+  apiName: 'Assoc9411KorKcciReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'ruleId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.KcciRegulatoryRule',
+    rid: 'ri.Assoc9411KorKcciReceipt',
   },
-} satisfies KcciRegulatoryRule & { internalDoNotUseMetadata: { rid: string } } as KcciRegulatoryRule;
+} satisfies Assoc9411KorKcciReceipt & { internalDoNotUseMetadata: { rid: string } } as Assoc9411KorKcciReceipt;
