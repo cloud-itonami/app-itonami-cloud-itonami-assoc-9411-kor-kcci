@@ -1,6 +1,6 @@
-export { KcciAuditLedgerEntry } from './objects/KcciAuditLedgerEntry.js';
-export { KcciComplianceEvent } from './objects/KcciComplianceEvent.js';
-export { KcciEnforcementAction } from './objects/KcciEnforcementAction.js';
-export { KcciMemberOrganization } from './objects/KcciMemberOrganization.js';
-export { KcciPolicyCommittee } from './objects/KcciPolicyCommittee.js';
-export { KcciRegulatoryRule } from './objects/KcciRegulatoryRule.js';
+export { Assoc9411KorKcciConceptNode } from './objects/Assoc9411KorKcciConceptNode.js';
+export { Assoc9411KorKcciCrosswalkEdge } from './objects/Assoc9411KorKcciCrosswalkEdge.js';
+export { Assoc9411KorKcciReceipt } from './objects/Assoc9411KorKcciReceipt.js';
+export { Assoc9411KorKcciSchemeEntry } from './objects/Assoc9411KorKcciSchemeEntry.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

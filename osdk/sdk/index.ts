@@ -1,23 +1,16 @@
-export {
-  appendAuditLedgerEntry,
-  issueEnforcementAction,
-  logComplianceViolationEvent,
-  publishRegulatoryRuleAmendment,
-  registerNewMemberOrganization,
-  resolveComplianceEvent,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  KcciAuditLedgerEntry,
-  KcciComplianceEvent,
-  KcciEnforcementAction,
-  KcciMemberOrganization,
-  KcciPolicyCommittee,
-  KcciRegulatoryRule,
+  Assoc9411KorKcciConceptNode,
+  Assoc9411KorKcciCrosswalkEdge,
+  Assoc9411KorKcciReceipt,
+  Assoc9411KorKcciSchemeEntry,
+  RepositoryAnchor,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
